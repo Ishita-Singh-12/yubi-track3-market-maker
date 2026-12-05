@@ -1,0 +1,10 @@
+env: java 17.0.13 (OpenJDK 64-Bit Server VM), Linux amd64, cpu '13th Gen Intel(R) Core(TM) i7-1360P', 16 logical cores, max heap 1948 MB
+note: in Docker on macOS/Windows the container runs in a VM; numbers are for that VM.
+quote() latency over 200000 calls (ns): p50 104, p90 145, p99 224, p99.9 1689, max 176214, mean 119
+end-to-end simulation (book + flow + agent, invariant checks off): 238594 steps/s (200000 steps in 0.84 s)
+order book: 5.36 M ops/s (limit 45%, cancel 45%, market 10%; 3000000 ops, resting 3362 at end)
+scalability probe (ns per requote step; scan = old full scan, book ops = 2 submits + 2 cancels on the TreeMap book):
+  resting     60: scan      343 ns | book ops    287 ns
+  resting    600: scan     1845 ns | book ops    302 ns
+  resting   6000: scan    17521 ns | book ops    380 ns
+  resting  60000: scan   373918 ns | book ops   1164 ns

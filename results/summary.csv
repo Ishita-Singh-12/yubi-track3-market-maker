@@ -1,0 +1,7 @@
+regime,strategy,seeds,mean_pnl,std_pnl,worst_pnl,mean_sharpe,mean_max_drawdown,mean_max_abs_inv,mean_fills,pct_fills_vs_informed,mean_markout_noise,mean_markout_informed
+baseline,FixedSpread(1),20,-227.9,4548.6,-7580.5,-0.0002,5562.1,60.0,3314.6,9.82,0.958,-6.015
+baseline,AvellanedaStoikov,20,-1987.2,1191.2,-3884.0,-0.0082,2657.0,41.8,2871.1,9.22,0.751,-7.257
+baseline,AvellanedaStoikov+Protection,20,3075.3,908.5,996.0,0.0170,843.9,38.5,2302.5,4.13,0.990,-3.869
+stress,FixedSpread(1),20,-36249.1,9731.8,-56837.5,-0.0276,37915.9,60.0,5451.2,22.56,1.171,-8.276
+stress,AvellanedaStoikov,20,-4166.7,210.5,-4885.0,-0.0131,4725.4,37.9,874.6,19.43,0.907,-9.517
+stress,AvellanedaStoikov+Protection,20,11897.1,2115.9,8028.5,0.0196,2348.7,46.8,3732.2,14.14,2.088,-1.913

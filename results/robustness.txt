@@ -1,0 +1,18 @@
+Robustness sweep: 16 seeds x 10000 steps per cell (seeds 7000+), PnL in ticks, invariant checks ON
+regime                              fixed  plain A-S      agent     +-se agent worst  agent vs fixed
+default (tuning regime)              1677      -1543       1966      318      -1420  agent ahead
+price level 5000                     1677      -1543       1966      318      -1420  agent ahead
+price level 25000                    1677      -1543       1966      318      -1420  agent ahead
+price level 700000                   1677      -1543       1966      318      -1420  agent ahead
+no informed flow (benign)            5376       1809        804      226      -1657  FIXED AHEAD
+informedProb 0.4 (stealthy)          4166        588        931      277      -1884  FIXED AHEAD
+informed lead 1 step                 3607        438        972      276      -1542  FIXED AHEAD
+informed lead 8 steps               -5146      -4199       7084      324       4107  agent ahead
+4x more information events          -8940      -4162       5059      233       3200  agent ahead
+jumps 30-60 ticks                  -12080      -4292       1622      731      -5044  agent ahead
+jumps 300-500 ticks, rare          -60435     -19801      10853     4774      -9478  agent ahead
+3x diffusion volatility              1976       1013       6671      511       3936  agent ahead
+quiet noise flow (0.2)               -902      -1114        423      137       -632  agent ahead
+thin background book (0.2)           5665       2338      13095      426       9723  agent ahead
+deep background book (0.9)            152       -192        829      125       -245  agent ahead
+agent ahead of the naive bot in 12 of 15 regimes
