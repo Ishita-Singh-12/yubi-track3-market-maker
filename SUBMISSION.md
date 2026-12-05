@@ -1,9 +1,13 @@
 # Problem 3 - Adversarial Market-Making Agent
 
 Candidate Name: Ishita Singh
+
 Institution & Roll Identifier: VIT Chennai | 23BCE1955
+
 GitHub Repository Link: https://github.com/Ishita-Singh-12/yubi-track3-market-maker
+
 Target Commit Hash: see submission message
+
 
 ## 1. Problem Definition
 Quote continuously and earn the spread without losing to inventory drift or to informed traders who act just before a price move (adverse selection).
