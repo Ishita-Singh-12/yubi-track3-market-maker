@@ -6,7 +6,7 @@ Institution & Roll Identifier: VIT Chennai | 23BCE1955
 
 GitHub Repository Link: https://github.com/Ishita-Singh-12/yubi-track3-market-maker
 
-Target Commit Hash: see submission message
+Target Commit Hash: f7fdc831189c8b4111d811a6f68ffc4d01582698 (code; later commits change docs only)
 
 
 ## 1. Problem Definition
@@ -31,7 +31,7 @@ Command line; `make run` writes `results/`.
 - Risk: per-side inventory cap; past a loss limit only inventory-reducing quotes (not a hard loss cap); post-only.
 
 ## 5. Invariants, Concurrency and Edge Conditions
-Checked every step of every run: book never crossed; |inventory| within cap; inventory and cash reconcile; no self trade; no overfill. No price level is assumed: PnL is identical when the market is shifted to 5,000, 25,000 or 700,000 ticks. Edge cases tested: empty book, no quote before a book, zero quantity, double cancel, FIFO, partial fills, 500-tick jumps. Single-threaded, deterministic per seed. 29 tests.
+Checked every step of every run: book never crossed; |inventory| within cap; inventory and cash reconcile; no self trade; no overfill. No price level is assumed: PnL is identical when the market is shifted to 5,000, 25,000 or 700,000 ticks. Edge cases tested: empty book, no quote before a book, zero quantity, double cancel, FIFO, partial fills. Single-threaded, deterministic per seed. 29 tests.
 
 ## 6. Empirical Benchmarks
 20 unseen seeds x 20,000 steps, PnL in ticks marked to mid, mean +- 1 s.e. (worst seed).
@@ -41,7 +41,7 @@ Checked every step of every run: book never crossed; |inventory| within cap; inv
 
 Robustness (`make sweep`, 15 untuned markets): the agent beats the fixed bot in 12; it loses when informed flow is absent, stealthy or 1 step ahead.
 
-Performance (`make perf`, Docker, candidate's laptop; env: java 17.0.13 OpenJDK 64-Bit Server VM, Linux amd64, i7-1360P, 16 logical cores, max heap 1948 MB): `quote()` p50 104 ns, p99 224 ns, p99.9 1.7 us, max 176 us; end-to-end 239k steps/s; book 5.4M ops/s.
+Performance (`make perf`, Docker, my laptop; env: java 17.0.13 OpenJDK 64-Bit Server VM, Linux amd64, i7-1360P, 16 logical cores, max heap 1948 MB): `quote()` p50 104 ns, p99 224 ns, p99.9 1.7 us, max 176 us; end-to-end 239k steps/s; book 5.4M ops/s.
 
 Real replay (Binance BTCUSDT futures, 3 days x 4 h, 1 s steps, non-reactive): day 1 tuned, days 2-3 held out and the only fair evidence. Agent gross +39.4 (tuned), +10.6, -1.2 USDT (held out); fixed spread -418 to -1,020. With a 2 bps fee every bot is negative. The agent trades 6-7x less than plain A-S with about the same adverse-fill share (65-76% vs 68-76%), so the gain is mostly lower exposure.
 

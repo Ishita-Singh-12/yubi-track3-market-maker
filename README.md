@@ -26,7 +26,7 @@ A market maker quotes a bid and an ask and earns the spread. It loses when an in
 - **Toxicity layer:** every own fill is marked out 5 steps later. A decaying, capped average of those losses widens the spread and shrinks size. One-sided public flow widens it too.
 - **Pause:** a move above about 5.7 sigma in one step stops quoting for 3 steps.
 - **Hard limits:** per-side inventory cap (it never quotes a size that could breach it) and a loss limit after which it only posts inventory-reducing quotes. The loss limit stops adding risk; it is not a hard cap on total loss.
-- **No assumed price level:** it posts nothing until it has seen a two-sided book. A regression test checks that the same market shifted by any number of ticks gives identical PnL.
+- **No assumed price level:** it posts nothing until it has seen a two-sided book. A regression test checks that the same market shifted by any whole number of ticks gives identical PnL.
 
 Details, trade-offs and the AI assistance audit log are in [`SUBMISSION.md`](SUBMISSION.md).
 
